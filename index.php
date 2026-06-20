@@ -12,5 +12,22 @@
     echo $msg;
     ?>
     
+<form method="POST">
+    <input type="text" name="nome">
+    <button>Cadastrar</button>
+</form>
+
+<?php
+if(isset($_POST['nome'])) {
+
+    $nome = $_POST['nome'];
+
+    $sql = "INSERT INTO clientes(nome)
+            VALUES('$nome')";
+
+    $conn->query($sql);
+}
+?>
+
 </body>
 </html>
